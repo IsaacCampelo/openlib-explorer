@@ -214,6 +214,8 @@ def _renderizar_ponte_para_autores(livros: list[Livro]) -> None:
     )
     if col_botao.button("Explorar este autor", width="stretch"):
         st.session_state[CHAVE_AUTOR] = chave_escolhida
+        st.session_state.pop("autor_candidatos", None)
+        st.session_state.pop("seletor_candidatos_autor", None)
         st.success(
             f"Autor selecionado: {_rotulo_autor(chave_escolhida)}. "
             "Abra a aba “Explorador de Autores”."

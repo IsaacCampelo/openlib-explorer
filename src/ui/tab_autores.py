@@ -28,7 +28,7 @@ CHAVE_CANDIDATOS = "autor_candidatos"
 MODOS_BUSCA = ("Nome do autor", "Chave (ID)")
 PADRAO_CHAVE_AUTOR = re.compile(r"^(?:/authors/)?(OL\d+A)$", re.IGNORECASE)
 LIMITE_PADRAO_OBRAS = 50
-
+LIMITE_MAXIMO_OBRAS = 200
 
 def _extrair_chave_valida(texto: str) -> Optional[str]:
     """Reconhece uma chave de autor da Open Library (ex.: OL23919A ou /authors/OL23919A)."""
@@ -102,6 +102,7 @@ def _processar_busca_direta(
         chave_final = chave_detectada or termo_limpo.removeprefix("/authors/").strip("/")
         st.session_state[CHAVE_AUTOR] = chave_final
         st.session_state.pop(CHAVE_CANDIDATOS, None)
+        st.session_state.pop("seletor_candidatos_autor", None)
         return
 
     try:
@@ -124,7 +125,7 @@ def _processar_busca_direta(
 
     st.session_state[CHAVE_CANDIDATOS] = candidatos
     st.session_state[CHAVE_AUTOR] = candidatos[0][0]
-
+    st.session_state.pop("seletor_candidatos_autor", None)
 
 def _renderizar_seletor_candidatos(chave_atual: str) -> str:
     """Se a busca por nome retornou mais de um autor, permite alternar entre eles."""
@@ -282,18 +283,6 @@ def render(client: OpenLibraryClient) -> None:
         modo = col_modo.selectbox("Buscar por", list(MODOS_BUSCA))
         enviado = st.form_submit_button("Explorar autor")
 
-    col_limite, _ = st.columns([1.5, 4.5])
-    limite_obras = int(
-        col_limite.number_input(
-            "Obras a carregar",
-            min_value=1,
-            max_value=200,
-            value=LIMITE_PADRAO_OBRAS,
-            step=5,
-            key="input_limite_obras_autor",
-        )
-    )
-
     if enviado:
         _processar_busca_direta(client, termo, modo)
 
@@ -307,12 +296,38 @@ def render(client: OpenLibraryClient) -> None:
 
     chave_atual = _renderizar_seletor_candidatos(chave_atual)
 
-    autor = _carregar_autor(client, chave_atual, limite_obras)
+    chave_input = f"input_limite_obras_{chave_atual}"
+    limite_solicitado = int(
+        st.session_state.get(chave_input, LIMITE_PADRAO_OBRAS)
+    )
+
+    autor = _carregar_autor(client, chave_atual, limite_solicitado)
     if autor is None:
         return
 
     st.divider()
     _renderizar_ficha_autor(autor)
+
+    if autor.total_obras > 1:
+        max_permitido = min(autor.total_obras, LIMITE_MAXIMO_OBRAS)
+        valor_inicial = min(limite_solicitado, max_permitido)
+        passo = 5 if max_permitido >= 10 else 1
+
+        col_limite, _ = st.columns([1.8, 4.2])
+        col_limite.number_input(
+            f"Obras a carregar (máx. {max_permitido})",
+            min_value=1,
+            max_value=max_permitido,
+            value=valor_inicial,
+            step=passo,
+            disabled=max_permitido == 1,
+            key=chave_input,
+            help=(
+                f"Este autor possui {autor.total_obras} obra(s) no acervo "
+                f"(limite máximo por consulta: {LIMITE_MAXIMO_OBRAS})."
+            ),
+        )
+
     _renderizar_metricas(autor)
     _renderizar_graficos(autor)
     _renderizar_tabela_obras(autor)
