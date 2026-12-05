@@ -178,7 +178,7 @@ def _renderizar_metricas(livros: list[Livro]) -> None:
     )
     col4.metric(
         "Com e-book",
-        _formatar_numero(metricas.get("percentual_ebook"), sufixo="%"),
+        _formatar_numero(metricas.get("percentual_ebooks"), sufixo="%"),
     )
 
 

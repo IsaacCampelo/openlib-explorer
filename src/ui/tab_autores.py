@@ -196,12 +196,12 @@ def _renderizar_graficos(autor: Autor) -> None:
     col_barras, col_rosca = st.columns([3, 2])
 
     with col_barras:
-        df_assuntos = contar_assuntos_autor(autor, top_n=10)
+        df_assuntos = contar_assuntos_autor(autor, n=10)
         if not df_assuntos.empty:
             st.plotly_chart(
                 grafico_barras_ranking(
                     df_assuntos,
-                    "frequencia",
+                    "quantidade",
                     "assunto",
                     "Top 10 assuntos do autor",
                 )
