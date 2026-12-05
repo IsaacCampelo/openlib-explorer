@@ -2,7 +2,7 @@ from functools import reduce
 from typing import Optional
 from collections import Counter
 import pandas as pd
-from models import Autor, Livro
+from src.models import Autor, Livro
 
 
 colunas_livros = [
@@ -24,12 +24,12 @@ def livros_para_dataframe(livros: list[Livro]) -> pd.DataFrame:
     linhas = map(
         lambda livro: {
         'Título' : livro.titulo,
-        'Autores' : ','.join(livro.autores or []),
-        'Ano' : livro.ano_publicação,
+        'Autores' : ', '.join(livro.autores or []),
+        'Ano' : livro.ano_publicacao,
         'Edições' : livro.qtd_edicoes or 0,
         'Páginas' : livro.paginas_mediana,
-        'Idioma' : ','.join(livro.idiomas or []),
-        'Ebook' : 'Sim' if livro.tem_ebook else 'Não',
+        'Idiomas' : ', '.join(livro.idiomas or []),
+        'E-book' : 'Sim' if livro.tem_ebook else 'Não',
         },
         livros,
     )
@@ -115,12 +115,16 @@ def contar_assuntos_autor(autor, n: int = 10) -> pd.DataFrame:
 
     assuntos = list(getattr(autor, "assuntos", None) or [])
     for obra in getattr(autor, "obras", None) or []:
-        assuntos += list(getattr(obra, "assuntos", None) or [])
+        if isinstance(obra, dict):
+            assuntos += list(obra.get("assuntos") or [])
+        else:
+            assuntos += list(getattr(obra, "assuntos", None) or [])
 
     assuntos = [a.strip() for a in assuntos if a and a.strip()]
     if not assuntos:
         return pd.DataFrame(columns=colunas_assuntos)
 
     return pd.DataFrame(Counter(assuntos).most_common(n), columns=colunas_assuntos)
+
 
 
