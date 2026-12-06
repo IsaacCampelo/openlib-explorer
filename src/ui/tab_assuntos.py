@@ -127,7 +127,7 @@ def render(client: OpenLibraryClient) -> None:
 
     with col_dispersao:
         fig_dispersao = grafico_dispersao_edicoes(df_livros)
-        st.plotly_chart(fig_dispersao, use_container_width=True)
+        st.plotly_chart(fig_dispersao)
 
     with col_ranking:
         fig_autores = grafico_barras_ranking(
@@ -136,7 +136,7 @@ def render(client: OpenLibraryClient) -> None:
             y_col="autor",
             titulo="Top 10 Autores no Assunto",
         )
-        st.plotly_chart(fig_autores, use_container_width=True)
+        st.plotly_chart(fig_autores)
 
     st.markdown("#### Obras Mais Editadas na Amostra")
     if df_livros.empty:
@@ -149,4 +149,4 @@ def render(client: OpenLibraryClient) -> None:
         .sort_values(by="Edições", ascending=False, na_position="last")
         .reset_index(drop=True)
     )
-    st.dataframe(df_tabela, use_container_width=True, hide_index=True)
+    st.dataframe(df_tabela, hide_index=True)

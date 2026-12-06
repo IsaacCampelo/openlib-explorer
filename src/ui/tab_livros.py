@@ -30,30 +30,85 @@ CAMPOS_BUSCA = {"Qualquer campo": "q", "Título": "title", "Autor": "author"}
 
 # Códigos ISO 639-2 mais comuns retornados pela Search API da Open Library
 IDIOMAS_LEGIVEIS = {
+    "afr": "Africâner",
+    "alb": "Albanês",
     "ara": "Árabe",
+    "arm": "Armênio",
+    "aze": "Azerbaijano",
+    "baq": "Basco",
+    "bel": "Bielorrusso",
+    "ben": "Bengali",
+    "bos": "Bósnio",
+    "bul": "Búlgaro",
+    "cat": "Catalão",
     "chi": "Chinês",
+    "cze": "Tcheco",
+    "dan": "Dinamarquês",
     "dut": "Holandês",
     "eng": "Inglês",
+    "epo": "Esperanto",
+    "est": "Estoniano",
+    "fao": "Feroês",
+    "fin": "Finlandês",
     "fre": "Francês",
+    "geo": "Georgiano",
     "ger": "Alemão",
+    "gle": "Irlandês",
+    "glg": "Galego",
     "gre": "Grego",
+    "guj": "Guzerate",
     "heb": "Hebraico",
     "hin": "Hindi",
+    "hrv": "Croata",
+    "hun": "Húngaro",
+    "ice": "Islandês",
+    "ind": "Indonésio",
     "ita": "Italiano",
     "jpn": "Japonês",
+    "kan": "Canarês",
+    "kaz": "Cazaque",
+    "khm": "Khmer",
     "kor": "Coreano",
     "lat": "Latim",
+    "lav": "Letão",
+    "lit": "Lituano",
+    "mac": "Macedônio",
+    "mal": "Malaiala",
+    "mar": "Marata",
+    "may": "Malaio",
+    "mlt": "Maltês",
+    "mon": "Mongol",
+    "mul": "Múltiplos idiomas",
+    "nep": "Nepalês",
+    "nor": "Norueguês",
+    "per": "Persa",
     "pol": "Polonês",
     "por": "Português",
+    "rum": "Romeno",
     "rus": "Russo",
+    "scc": "Sérvio",
+    "scr": "Croata",
+    "sin": "Cingalês",
+    "slo": "Eslovaco",
+    "slv": "Esloveno",
     "spa": "Espanhol",
+    "srp": "Sérvio",
     "swe": "Sueco",
+    "tam": "Tâmil",
+    "tel": "Télugo",
+    "tgl": "Tagalo",
+    "tha": "Tailandês",
     "tur": "Turco",
+    "ukr": "Ucraniano",
     "und": "Indeterminado",
+    "urd": "Urdu",
+    "vie": "Vietnamita",
+    "wel": "Galês",
+    "yid": "Iídiche",
 }
 
 # Chaves de st.session_state
-CHAVE_BUSCA = "busca_livros"   # última busca enviada: (termo, campo, limite)
+CHAVE_BUSCA = "busca_livros"   # última busca enviada: (termo, campo)
 CHAVE_AUTOR = "author_key"     # autor escolhido, lido pela Aba 2
 
 TODOS_IDIOMAS = "Todos"
@@ -89,10 +144,10 @@ def _carregar_livros(
 
 
 def _formatar_idioma(codigo: str) -> str:
-    """Converte o código ISO 639-2 em nome legível, mantendo o código como fallback."""
+    """Converte o código ISO 639-2 em nome legível, agrupando códigos raros."""
     if codigo == TODOS_IDIOMAS:
         return TODOS_IDIOMAS
-    return IDIOMAS_LEGIVEIS.get(codigo, codigo)
+    return IDIOMAS_LEGIVEIS.get(codigo, f"Outro ({codigo.upper()})")
 
 
 def _renderizar_filtros(livros: list[Livro], chave_busca: str) -> dict:
@@ -249,23 +304,33 @@ def render(client: OpenLibraryClient) -> None:
     st.subheader("Pesquisa de Livros")
 
     with st.form("form_busca_livros"):
-        col_termo, col_campo, col_limite = st.columns([3, 1.5, 2])
+        col_termo, col_campo = st.columns([3, 1.5])
         termo = col_termo.text_input("Digite o título, autor ou assunto:")
         rotulo_campo = col_campo.selectbox("Buscar em", list(CAMPOS_BUSCA))
-        limite = col_limite.slider("Quantidade de resultados", 20, 100, 50, step=10)
         enviado = st.form_submit_button("Pesquisar")
 
+    col_limite, _ = st.columns([2, 4])
+    limite = col_limite.slider(
+        "Quantidade de resultados",
+        20,
+        100,
+        50,
+        step=10,
+        key="slider_limite_livros",
+    )
+
     if enviado:
-        st.session_state[CHAVE_BUSCA] = (termo.strip(), CAMPOS_BUSCA[rotulo_campo], limite)
+        st.session_state[CHAVE_BUSCA] = (termo.strip(), CAMPOS_BUSCA[rotulo_campo])
 
     busca = st.session_state.get(CHAVE_BUSCA)
     if busca is None:
         st.info("Digite um termo e clique em Pesquisar para começar.")
         return
 
-    livros = _carregar_livros(client, *busca)
+    termo_salvo, campo_salvo = busca[0], busca[1]
+    livros = _carregar_livros(client, termo_salvo, campo_salvo, limite)
     if livros is None:
         return
 
-    chave_busca = f"{busca[0]}|{busca[1]}|{busca[2]}"
+    chave_busca = f"{termo_salvo}|{campo_salvo}|{limite}"
     _renderizar_resultados(livros, chave_busca)
