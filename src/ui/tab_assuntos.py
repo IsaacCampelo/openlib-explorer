@@ -1,6 +1,6 @@
 """
 Aba 3 — Panorama por Assunto (Subjects API).
-Responsável: Dev 3
+Responsável: João Victor
 """
 
 from __future__ import annotations

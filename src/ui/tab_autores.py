@@ -1,6 +1,6 @@
 """
 Aba 2 — Explorador de Autores (Authors API).
-Responsável: Dev 4
+Responsável: Pedro Ryan
 """
 from __future__ import annotations
 
