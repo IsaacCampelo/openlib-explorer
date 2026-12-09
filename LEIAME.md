@@ -10,19 +10,19 @@ openlib-explorer/
 ├── requirements.txt        # Dependências do projeto
 ├── LEIAME.md               # Instruções de instalação, execução e testes
 ├── src/
-│   ├── exceptions.py       # Exceções customizadas (Dev 1)
-│   ├── models.py           # Classes de domínio (Dev 1)
-│   ├── api_client.py       # Cliente das 3 APIs da Open Library (Dev 1)
-│   ├── processing.py       # Limpeza, filtros e agregações funcionais (Dev 2)
-│   ├── charts.py           # Geradores de gráficos Plotly (Dev 3)
+│   ├── exceptions.py       # Exceções customizadas (Isaac)
+│   ├── models.py           # Classes de domínio (Isaac)
+│   ├── api_client.py       # Cliente das 3 APIs da Open Library (Isaac)
+│   ├── processing.py       # Limpeza, filtros e agregações funcionais (Emanuelle)
+│   ├── charts.py           # Geradores de gráficos Plotly (João Victor)
 │   └── ui/
-│       ├── tab_livros.py   # Aba 1: Pesquisa de Livros (Dev 4)
-│       ├── tab_autores.py  # Aba 2: Explorador de Autores (Dev 4)
-│       └── tab_assuntos.py # Aba 3: Panorama por Assunto (Dev 3)
+│       ├── tab_livros.py   # Aba 1: Pesquisa de Livros (Pedro Ryan)
+│       ├── tab_autores.py  # Aba 2: Explorador de Autores (Pedro Ryan)
+│       └── tab_assuntos.py # Aba 3: Panorama por Assunto (João Victor)
 └── tests/
-    ├── test_models.py      # Testes dos modelos (Dev 5)
-    ├── test_api_client.py  # Testes do cliente API com mocks (Dev 5)
-    └── test_processing.py  # Testes do processamento de dados (Dev 5)
+    ├── test_models.py      # Testes dos modelos (Thyego)
+    ├── test_api_client.py  # Testes do cliente API com mocks (Thyego)
+    └── test_processing.py  # Testes do processamento de dados (Thyego)
 ```
 
 ## Como Instalar e Executar
