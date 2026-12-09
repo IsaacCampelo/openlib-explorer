@@ -61,8 +61,8 @@ pytest
 
 ## Equipe
 
-- **Dev 1 (Backend / APIs & POO):** `src/exceptions.py`, `src/models.py`, `src/api_client.py`
-- **Dev 2 (Dados & Prog. Funcional):** `src/processing.py`
-- **Dev 3 (Visualização & Aba Assuntos):** `src/charts.py`, `src/ui/tab_assuntos.py`
-- **Dev 4 (Frontend Streamlit - Core & Abas 1-2):** `app.py`, `src/ui/tab_livros.py`, `src/ui/tab_autores.py`
-- **Dev 5 (QA, Testes & Documentação):** `tests/*`, `requirements.txt`, `LEIAME.md`
+- **Isaac (Backend / APIs & POO):** `src/exceptions.py`, `src/models.py`, `src/api_client.py`
+- **Emanuelle (Dados & Prog. Funcional):** `src/processing.py`
+- **João Victor (Visualização & Aba Assuntos):** `src/charts.py`, `src/ui/tab_assuntos.py`
+- **Pedro Ryan (Frontend Streamlit - Core & Abas 1-2):** `app.py`, `src/ui/tab_livros.py`, `src/ui/tab_autores.py`
+- **Thyego (QA, Testes & Documentação):** `tests/*`, `requirements.txt`, `LEIAME.md`
