@@ -1,6 +1,6 @@
 """
 Hierarquia de exceções customizadas da aplicação.
-Responsável: Dev 1
+Responsável: Isaac
 """
 
 class OpenLibraryError(Exception):

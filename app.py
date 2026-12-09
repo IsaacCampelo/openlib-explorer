@@ -1,6 +1,6 @@
 """
 Ponto de entrada da aplicação OpenLib Explorer (Streamlit).
-Responsável: Dev 4
+Responsável: Pedro Ryan
 """
 from __future__ import annotations
 

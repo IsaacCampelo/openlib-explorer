@@ -3,7 +3,7 @@
 - Authors API (/authors/{key}.json e /authors/{key}/works.json)
 - Subjects API (/subjects/{assunto}.json)
 
-Responsável: Dev 1
+Responsável: Isaac
 """
 
 from __future__ import annotations

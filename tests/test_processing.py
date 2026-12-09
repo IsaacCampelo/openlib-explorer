@@ -1,6 +1,6 @@
 """
 Testes unitários das funções de processamento e programação funcional (src/processing.py).
-Responsável: Dev 5
+Responsável: Thyego
 """
 
 import pandas as pd

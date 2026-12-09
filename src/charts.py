@@ -5,7 +5,7 @@ Funções geradoras dos 4 tipos distintos de gráficos interativos em Plotly Exp
 3. Pizza/Rosca (proporções)
 4. Dispersão (ano vs. nº de edições)
 
-Responsável: Dev 3
+Responsável: João Victor
 """
 
 from __future__ import annotations

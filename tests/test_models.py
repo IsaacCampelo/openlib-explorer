@@ -1,6 +1,6 @@
 """
 Testes unitários dos modelos de domínio (src/models.py) e exceções (src/exceptions.py).
-Responsável: Dev 5
+Responsável: Thyego
 """
 
 import pytest

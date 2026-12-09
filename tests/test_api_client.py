@@ -1,6 +1,6 @@
 """
 Testes unitários do cliente da Open Library usando unittest.mock (sem depender de internet).
-Responsável: Dev 5
+Responsável: Thyego
 """
 
 from unittest.mock import MagicMock, patch

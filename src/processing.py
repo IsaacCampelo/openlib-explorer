@@ -1,3 +1,5 @@
+'''Responsável: Emanuelle'''
+
 from functools import reduce
 from typing import Optional
 from collections import Counter

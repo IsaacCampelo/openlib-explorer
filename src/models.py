@@ -1,5 +1,5 @@
 """Modelos de domínio da aplicação OpenLib Explorer (POO com dataclasses).
-Responsável: Dev 1
+Responsável: Isaac
 """
 
 from __future__ import annotations
